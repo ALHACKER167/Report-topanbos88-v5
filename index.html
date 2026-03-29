@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Laporan Deposit – TopanBos88</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="logo-wrap">
+      <img src="logo.png" alt="TopanBos88" class="logo-img"/>
+      <span class="logo-sub">Laporan Deposit</span>
+    </div>
+    <div class="live-clock" id="liveClock">--:--:-- WIB</div>
+  </header>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div class="toast hidden" id="toast">
+    <span id="toastIcon">✅</span>
+    <span id="toastMsg">Berhasil</span>
+  </div>
+
+  <!-- STEP 1: PASTE DATA VALIDASI -->
+  <section class="card">
+    <h2 class="card-title">📋 Step 1 – Paste Data Validasi (W/L)</h2>
+    <p class="hint">Copy semua baris data W/L dari sistem, lalu paste di sini. Aplikasi akan otomatis hitung Total Validasi per upline.</p>
+    <textarea id="wlInput" placeholder="Paste data W/L di sini...&#10;&#10;Contoh:&#10;1	arikun&#10;W/L	25476886	IDSmIZ9vJY	gifters168	BNI,...	9280	2026-03-30 01:05:21	..."></textarea>
+    <div class="step-footer">
+      <button class="btn btn-primary" id="parseWLBtn">🔍 Proses Data W/L</button>
+      <button class="btn btn-ghost" id="clearWLBtn">🗑 Hapus</button>
+      <span class="status-badge hidden" id="wlStatus"></span>
+    </div>
+  </section>
+
+  <!-- STEP 2: UPLOAD EXCEL -->
+  <section class="card">
+    <h2 class="card-title">📁 Step 2 – Upload File Excel (Deposit &amp; WD)</h2>
+    <p class="hint">Upload file Excel (.xls/.xlsx) untuk data Member Aktif, Total Deposit, dan Total WD per upline.</p>
+    <label class="drop-zone" id="dropZone" for="fileInput">
+      <span class="drop-icon">⬆️</span>
+      <span class="drop-text">Klik atau drag &amp; drop file Excel</span>
+      <span class="drop-sub">.xls / .xlsx</span>
+      <input type="file" id="fileInput" accept=".xls,.xlsx" hidden/>
+    </label>
+    <p class="file-name" id="fileName">Belum ada file dipilih</p>
+    <span class="status-badge hidden" id="xlsStatus"></span>
+  </section>
+
+  <!-- STEP 3: PENGATURAN -->
+  <section class="card">
+    <h2 class="card-title">⚙️ Step 3 – Pengaturan Laporan</h2>
+    <div class="settings-grid">
+      <div class="field">
+        <label>Nama Platform</label>
+        <input type="text" id="platformName" value="TopanBos88"/>
+      </div>
+      <div class="field">
+        <label>Tanggal Laporan</label>
+        <input type="date" id="reportDate"/>
+      </div>
+      <div class="field">
+        <label>Jam Laporan (WIB)</label>
+        <select id="hourFilter">
+          <option value="realtime">⏱ Real-time (otomatis)</option>
+          <option value="00">00:00</option><option value="01">01:00</option>
+          <option value="02">02:00</option><option value="03">03:00</option>
+          <option value="04">04:00</option><option value="05">05:00</option>
+          <option value="06">06:00</option><option value="07">07:00</option>
+          <option value="08">08:00</option><option value="09">09:00</option>
+          <option value="10">10:00</option><option value="11">11:00</option>
+          <option value="12">12:00</option><option value="13">13:00</option>
+          <option value="14">14:00</option><option value="15">15:00</option>
+          <option value="16">16:00</option><option value="17">17:00</option>
+          <option value="18">18:00</option><option value="19">19:00</option>
+          <option value="20">20:00</option><option value="21">21:00</option>
+          <option value="22">22:00</option><option value="23">23:00</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Filter Upline (opsional)</label>
+        <select id="uplineFilter">
+          <option value="all">Semua Upline</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-success" id="generateBtn">🔄 Generate Laporan</button>
+      <button class="btn btn-secondary" id="autoRefreshBtn">⏱ Auto Refresh: OFF</button>
+    </div>
+  </section>
+
+  <!-- TABEL RINGKASAN -->
+  <section class="card hidden" id="summaryCard">
+    <h2 class="card-title">📋 Ringkasan Per Upline</h2>
+    <div class="table-wrap" id="summaryTable"></div>
+  </section>
+
+  <!-- OUTPUT LAPORAN -->
+  <section class="card hidden" id="reportCard">
+    <div class="report-head">
+      <h2 class="card-title">📄 Teks Laporan</h2>
+      <button class="btn btn-copy" id="copyBtn">📋 Salin Laporan</button>
+    </div>
+    <pre class="report-pre" id="reportOutput"></pre>
+  </section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
